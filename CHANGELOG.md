@@ -1,5 +1,11 @@
 # @ashwa-io/ui
 
+## 0.12.1
+
+### Patch Changes
+
+- FacetFilterSelect and FilterMenu: a one-choice list no longer leaves an empty gap before each option. The row starts at its icon or label, and the chosen option carries a tick at the end.
+
 ## 0.12.0
 
 ### Minor Changes

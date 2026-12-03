@@ -19,6 +19,8 @@ export interface ModalProps {
   /** Names the dialog (required). */
   title: string;
   description?: string;
+  /** Before the title, e.g. the avatar of what the dialog is about. */
+  media?: React.ReactNode;
   /** Body. */
   children: React.ReactNode;
   /** e.g. Cancel + Save buttons, right-aligned. */
@@ -52,6 +54,7 @@ export const Modal: React.FC<ModalProps> = props => {
     onClose,
     title,
     description,
+    media,
     children,
     footer,
     size = 'md',
@@ -83,8 +86,20 @@ export const Modal: React.FC<ModalProps> = props => {
         )}
       >
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
+          {media ? (
+            <div className="flex items-center gap-3">
+              <div className="shrink-0">{media}</div>
+              <div className="flex min-w-0 flex-col gap-1">
+                <DialogTitle>{title}</DialogTitle>
+                {description && <DialogDescription>{description}</DialogDescription>}
+              </div>
+            </div>
+          ) : (
+            <>
+              <DialogTitle>{title}</DialogTitle>
+              {description && <DialogDescription>{description}</DialogDescription>}
+            </>
+          )}
         </DialogHeader>
         {headerActions && (
           <div

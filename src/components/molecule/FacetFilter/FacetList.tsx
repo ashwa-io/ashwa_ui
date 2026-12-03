@@ -118,19 +118,17 @@ export const FacetList: React.FC<FacetListProps> = props => {
               key={item}
               value={item}
               disabled={option.disabled}
-              // The primitive's trailing check gives way to a leading checkbox or tick.
+              // The primitive's trailing check gives way to a leading checkbox, or to our own tick at the end.
               className="hide-item-indicator pr-1.5"
             >
-              {multiple ? (
-                <CheckBox checked={selected} />
-              ) : (
-                <CheckIcon aria-hidden className={cn('size-4', !selected && 'opacity-0')} />
-              )}
+              {/* One choice has no box to tick: the row starts at its icon or label. */}
+              {multiple && <CheckBox checked={selected} />}
               {Icon && <Icon aria-hidden />}
               <span className="min-w-0 flex-1 truncate">{option.label}</span>
               {option.count !== undefined && (
                 <span className="text-muted-foreground font-mono text-xs">{option.count}</span>
               )}
+              {!multiple && selected && <CheckIcon aria-hidden className="size-4 shrink-0" />}
             </ComboboxItem>
           );
         }}

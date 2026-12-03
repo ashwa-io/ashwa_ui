@@ -22,6 +22,16 @@ export interface UploadPillItem {
   imageSrc?: string;
 }
 
+/** The pill's own words, for when it carries something other than uploads. */
+export interface UploadPillLabels {
+  /** Leads the title while files move: "Uploading" gives "Uploading 1 of 3". */
+  active?: string;
+  /** Ends the title once every file is through: "attached" gives "2 files attached". */
+  done?: string;
+  /** Names the open list to a screen reader. */
+  list?: string;
+}
+
 export interface UploadPillProps {
   /** Every upload to show. With none, nothing is drawn. */
   items: UploadPillItem[];
@@ -30,6 +40,8 @@ export interface UploadPillProps {
   onRetry: (id: string) => void;
   /** Takes a finished or failed file off the list. */
   onRemove: (id: string) => void;
+  /** Other words for the title, such as for downloads. A file's own line comes from its `description`. */
+  labels?: UploadPillLabels;
   'data-testid'?: string;
 }
 
@@ -53,7 +65,7 @@ const countFiles = (count: number): string => `${count} ${count === 1 ? 'file' :
  * fails. Mount it once for the whole app.
  */
 export const UploadPill: React.FC<UploadPillProps> = props => {
-  const { items, onCancel, onRetry, onRemove, 'data-testid': testId } = props;
+  const { items, onCancel, onRetry, onRemove, labels, 'data-testid': testId } = props;
   const [isOpenByUser, setIsOpenByUser] = useState(false);
 
   if (items.length === 0) return null;
@@ -77,9 +89,9 @@ export const UploadPill: React.FC<UploadPillProps> = props => {
           ) / moving.length
         );
 
-  let title = `${countFiles(items.length)} attached`;
+  let title = `${countFiles(items.length)} ${labels?.done ?? 'attached'}`;
   if (isUploading) {
-    title = `Uploading ${Math.min(settledCount + 1, items.length)} of ${items.length}`;
+    title = `${labels?.active ?? 'Uploading'} ${Math.min(settledCount + 1, items.length)} of ${items.length}`;
   } else if (failedCount > 0) {
     title = `${countFiles(failedCount)} failed`;
   }
@@ -141,7 +153,10 @@ export const UploadPill: React.FC<UploadPillProps> = props => {
           <Chevron aria-hidden className="text-muted-foreground size-4 shrink-0" />
         </button>
         {isOpen && (
-          <ul aria-label="Uploads" className="flex max-h-72 flex-col gap-1 overflow-y-auto p-2">
+          <ul
+            aria-label={labels?.list ?? 'Uploads'}
+            className="flex max-h-72 flex-col gap-1 overflow-y-auto p-2"
+          >
             {items.map(item => (
               <li key={item.id}>
                 <Attachment

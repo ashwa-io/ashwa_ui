@@ -1,5 +1,13 @@
 # @ashwa-io/ui
 
+## 0.12.0
+
+### Minor Changes
+
+- `UploadPill` takes `labels`: other words for its title and list, so the same pill can show downloads ("Preparing 1 of 2", "2 files ready").
+  
+  `Modal` takes `media`: something drawn before the title, such as the avatar of what the dialog is about.
+
 ## 0.11.0
 
 ### Minor Changes

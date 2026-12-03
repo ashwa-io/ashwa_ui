@@ -114,6 +114,7 @@ export type { FileDropzoneProps } from './components/molecule/FileDropzone';
 export { UploadPill } from './components/molecule/UploadPill';
 export type {
   UploadPillItem,
+  UploadPillLabels,
   UploadPillProps,
   UploadPillState,
 } from './components/molecule/UploadPill';

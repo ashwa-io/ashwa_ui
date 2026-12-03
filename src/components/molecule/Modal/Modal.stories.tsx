@@ -155,6 +155,24 @@ export const HeaderActions: Story = {
 };
 
 // A stray click must not throw away what's typed into a form.
+// What the dialog is about, drawn before its title.
+export const Media: Story = {
+  args: {
+    title: 'ER 26 PCC 0002',
+    description: 'E Riksha',
+    media: <div data-testid="media" className="bg-muted size-10 rounded-md" />,
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
+    const media = await screen.findByTestId('media');
+    const title = screen.getByRole('heading', { name: 'ER 26 PCC 0002' });
+    // Left of the title, on its line.
+    await expect(media.getBoundingClientRect().right).toBeLessThanOrEqual(
+      title.getBoundingClientRect().left
+    );
+  },
+};
+
 export const BackdropKeepsOpen: Story = {
   args: { dismissOnBackdrop: false },
   play: async ({ args, canvas, userEvent }) => {

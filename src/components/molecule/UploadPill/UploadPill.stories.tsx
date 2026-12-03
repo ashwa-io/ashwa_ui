@@ -115,6 +115,30 @@ export const AllAttached: Story = {
   },
 };
 
+// The same pill carries files on their way out: only the words change.
+export const Downloads: Story = {
+  args: {
+    labels: { active: 'Preparing', done: 'ready', list: 'Downloads' },
+    items: [
+      { id: 'a', name: 'vehicle-summary.pdf', state: 'done', description: 'Downloaded' },
+      {
+        id: 'b',
+        name: 'travel-sheet.xlsx',
+        state: 'uploading',
+        progress: 40,
+        description: 'Getting data 40%',
+      },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const pill = canvas.getByRole('button', { name: /Preparing 2 of 2/ });
+    await userEvent.click(pill);
+    await expect(canvas.getByRole('list', { name: 'Downloads' })).toBeVisible();
+    await expect(canvas.getByText('Getting data 40%')).toBeVisible();
+  },
+};
+
 export const Empty: Story = {
   args: { items: [] },
   play: async ({ canvasElement }) => {

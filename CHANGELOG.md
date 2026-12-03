@@ -8,6 +8,10 @@
   
   `Modal` takes `media`: something drawn before the title, such as the avatar of what the dialog is about.
 
+### Patch Changes
+
+- `DateRangeInput` with nothing picked opens on a month inside `min`/`max` when today is outside them, instead of a month with every day disabled.
+
 ## 0.11.0
 
 ### Minor Changes

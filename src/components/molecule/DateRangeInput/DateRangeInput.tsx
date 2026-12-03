@@ -78,6 +78,12 @@ export const DateRangeInput: React.FC<DateRangeInputProps> = props => {
   const to = from && end && end >= from ? end : from;
   const before = parseDateString(min);
   const after = parseDateString(max);
+  // With nothing picked the calendar opens on today; when today is outside the allowed days,
+  // on the nearest month that has one to pick.
+  const today = new Date();
+  let openMonth: Date | undefined;
+  if (after && after < today) openMonth = after;
+  else if (before && before > today) openMonth = before;
 
   const commit = (next: DateRangeValue) => {
     onChange(next);
@@ -174,7 +180,7 @@ export const DateRangeInput: React.FC<DateRangeInputProps> = props => {
                 numberOfMonths={numberOfMonths}
                 selected={draft?.from ? { from: draft.from, to: draft.to } : undefined}
                 onSelect={setDraft}
-                defaultMonth={from}
+                defaultMonth={from ?? openMonth}
                 disabled={[...(before ? [{ before }] : []), ...(after ? [{ after }] : [])]}
                 labels={{ labelDayButton }}
                 components={STABLE_PARTS}

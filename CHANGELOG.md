@@ -1,5 +1,11 @@
 # @ashwa-io/ui
 
+## 0.14.0
+
+### Minor Changes
+
+- `Stamp`: a rubber-stamp impression in rough ink, such as PAID on an invoice, with a label, an optional caption and a tone. With `animate` it lands with a slam when it mounts, for the moment a status changes. The ink prints, while the slam never plays on paper or under reduced motion. It is adapted from devl.dev's Ink Stamp (MIT) with CSS keyframes in `styles.css`, so it adds no dependency.
+
 ## 0.13.0
 
 ### Minor Changes

@@ -158,6 +158,99 @@
   --sidebar-border: oklch(1 0 0 / 10%);
 }
 
+/* Stamp: the block winds up and slams; the ink lands on impact (0.36s) and bleeds a little after. */
+@theme {
+  --animate-stamp-block: stamp-block 0.7s both;
+  --animate-stamp-block-shadow: stamp-block-shadow 0.7s both;
+  --animate-stamp-ink: stamp-ink 0.04s linear 0.36s both;
+  --animate-stamp-bleed: stamp-bleed 1.1s cubic-bezier(0.23, 1, 0.32, 1) 0.41s both;
+
+  @keyframes stamp-block {
+    0% {
+      opacity: 0;
+      transform: scale(1.3) rotate(-4deg);
+      animation-timing-function: ease-out;
+    }
+    20% {
+      opacity: 1;
+      transform: scale(1.18) rotate(-2deg);
+      animation-timing-function: ease-in-out;
+    }
+    37% {
+      opacity: 1;
+      transform: scale(1.23) rotate(-1.5deg);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+    }
+    52% {
+      opacity: 1;
+      transform: scale(1);
+      animation-timing-function: ease-out;
+    }
+    58% {
+      opacity: 1;
+      transform: scale(1.035, 0.95);
+      animation-timing-function: ease-out;
+    }
+    63% {
+      opacity: 1;
+      transform: scale(1);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.14) rotate(1deg);
+    }
+  }
+
+  @keyframes stamp-block-shadow {
+    0% {
+      opacity: 0;
+      transform: translate(10px, 16px);
+      filter: blur(14px);
+    }
+    20% {
+      opacity: 0.22;
+      transform: translate(7px, 11px);
+      filter: blur(10px);
+    }
+    37% {
+      opacity: 0.24;
+      transform: translate(8px, 12px);
+      filter: blur(11px);
+    }
+    52%,
+    58% {
+      opacity: 0.5;
+      transform: translate(0, 1px);
+      filter: blur(2px);
+    }
+    63% {
+      opacity: 0.4;
+      transform: translate(0, 1px);
+      filter: blur(3px);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(7px, 11px);
+      filter: blur(12px);
+    }
+  }
+
+  @keyframes stamp-ink {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes stamp-bleed {
+    from {
+      opacity: 0;
+      filter: blur(0);
+      scale: 1;
+    }
+  }
+}
+
 /* Anything that has to reach inside a primitive gets a name here, never a selector at the call site. */
 @utility no-scrollbar {
   scrollbar-width: none;

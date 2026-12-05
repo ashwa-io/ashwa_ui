@@ -2,6 +2,8 @@
 @import 'tw-animate-css';
 @import './shadcn.css';
 @import '@fontsource-variable/inter';
+/* Vendored Cloudlet picker; its JS import of this file is dropped from dist (tsdown.config.ts). */
+@import '../components/ui/color-picker/color-picker.css';
 
 /* Consumers compile our classes from the published JS: Tailwind skips node_modules
    unless told. Path is relative to this file inside the package. */

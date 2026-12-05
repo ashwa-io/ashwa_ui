@@ -20,9 +20,23 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+// Computed colours come back as oklch(L C H).
+const oklch = (color: string) => {
+  const [lightness, chroma, hue] = (/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)/.exec(color) ?? [])
+    .slice(1)
+    .map(Number);
+  return { lightness, chroma, hue };
+};
+
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('img', { name: 'Paid, INV/26-27/0007' })).toBeVisible();
+    const stamp = canvas.getByRole('img', { name: 'Paid, INV/26-27/0007' });
+    await expect(stamp).toBeVisible();
+    // Paid has to read as green at a glance; the dark status-text green reads as black ink.
+    const { chroma, hue } = oklch(getComputedStyle(stamp).color);
+    await expect(hue).toBeGreaterThan(135);
+    await expect(hue).toBeLessThan(165);
+    await expect(chroma).toBeGreaterThan(0.15);
   },
 };
 

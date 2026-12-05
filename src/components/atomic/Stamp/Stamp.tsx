@@ -22,10 +22,10 @@ export interface StampProps {
 const TONE_CLASS: Record<Tone, string> = {
   neutral: 'text-muted-foreground',
   brand: 'text-brand-text',
-  success: 'text-success',
-  warning: 'text-warning',
-  danger: 'text-destructive',
-  info: 'text-info',
+  success: 'text-ink-success',
+  warning: 'text-ink-warning',
+  danger: 'text-ink-danger',
+  info: 'text-ink-info',
 };
 
 const BASE_TILT = -8;

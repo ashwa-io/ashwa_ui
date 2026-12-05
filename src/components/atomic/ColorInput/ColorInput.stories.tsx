@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, fn } from 'storybook/test';
+import { expect, fn, screen } from 'storybook/test';
 
 import { ColorInput, type ColorInputProps } from './ColorInput';
 
@@ -33,7 +33,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Brand colour' })).toHaveValue('#8750f6');
-    await expect(canvas.getByLabelText('Brand colour picker')).toHaveValue('#8750f6');
+    await expect(canvas.getByRole('button', { name: 'Brand colour picker' })).toHaveStyle({
+      backgroundColor: 'rgb(135, 80, 246)',
+    });
   },
 };
 
@@ -48,7 +50,6 @@ export const TypingHex: Story = {
     await userEvent.type(text, '3E8');
     await expect(args.onChange).toHaveBeenLastCalledWith('#1a73e8');
     await expect(text).toHaveValue('#1a73e8');
-    await expect(canvas.getByLabelText('Brand colour picker')).toHaveValue('#1a73e8');
   },
 };
 
@@ -64,11 +65,13 @@ export const InvalidKeptForValidation: Story = {
   },
 };
 
+// The swatch opens the picker; its own hex field (and its area and hue slider) report back.
 export const PickerChanges: Story = {
-  play: async ({ args, canvas }) => {
-    await fireEvent.change(canvas.getByLabelText('Brand colour picker'), {
-      target: { value: '#16a34a' },
-    });
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Brand colour picker' }));
+    const hex = await screen.findByRole('textbox', { name: 'Brand colour hex' });
+    await userEvent.clear(hex);
+    await userEvent.type(hex, '#16a34a');
     await expect(args.onChange).toHaveBeenLastCalledWith('#16a34a');
     await expect(canvas.getByRole('textbox', { name: 'Brand colour' })).toHaveValue('#16a34a');
   },
@@ -89,11 +92,11 @@ export const Dark: Story = {
   globals: { theme: 'dark' },
 };
 
-// A colour input cannot be empty: white reads as nothing chosen, where black read as a choice.
+// No colour: the swatch stays unpainted (dashed) instead of pretending white was chosen.
 export const EmptyLooksUnset: Story = {
   args: { value: '' },
-  play: async ({ canvasElement }) => {
-    const swatch = canvasElement.querySelector<HTMLInputElement>('input[type="color"]')!;
-    await expect(swatch.value).toBe('#ffffff');
+  play: async ({ canvas }) => {
+    const swatch = canvas.getByRole('button', { name: 'Brand colour picker' });
+    await expect(swatch.style.backgroundColor).toBe('');
   },
 };

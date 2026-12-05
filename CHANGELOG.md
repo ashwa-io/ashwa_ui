@@ -1,5 +1,15 @@
 # @ashwa-io/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- `ColorInput`: the swatch opens a real colour picker instead of the browser's own dialog: a saturation and brightness area, a hue slider, a hex field, copy, and an eyedropper where the browser has one. It is the Cloudlet colour picker, vendored. The props are unchanged.
+  
+  An empty value shows a dashed swatch instead of white.
+  
+  The picker's stylesheet ships in `styles.css`, so apps need nothing new.
+
 ## 0.12.1
 
 ### Patch Changes

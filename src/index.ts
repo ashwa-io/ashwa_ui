@@ -171,6 +171,8 @@ export { SelectableCard } from './components/atomic/SelectableCard';
 export type { SelectableCardProps } from './components/atomic/SelectableCard';
 export { StatusDot } from './components/atomic/StatusDot';
 export type { StatusDotProps } from './components/atomic/StatusDot';
+export { Stamp } from './components/atomic/Stamp';
+export type { StampProps } from './components/atomic/Stamp';
 export { Timestamp } from './components/atomic/Timestamp';
 export type { TimestampFormat, TimestampProps } from './components/atomic/Timestamp';
 export { UIProvider } from './providers/UIProvider';

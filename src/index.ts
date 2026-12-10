@@ -34,6 +34,8 @@ export { Spinner } from './components/atomic/Spinner';
 export type { SpinnerProps } from './components/atomic/Spinner';
 export { FormLayout } from './components/layout/FormLayout';
 export type { FormLayoutDirection, FormLayoutProps } from './components/layout/FormLayout';
+export { Autocomplete } from './components/molecule/Autocomplete';
+export type { AutocompleteProps } from './components/molecule/Autocomplete';
 export { ConfirmDialog } from './components/molecule/ConfirmDialog';
 export type { ConfirmDialogProps } from './components/molecule/ConfirmDialog';
 export { DropdownMenu } from './components/molecule/DropdownMenu';

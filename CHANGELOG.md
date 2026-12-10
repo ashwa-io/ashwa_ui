@@ -1,5 +1,11 @@
 # @ashwa-io/ui
 
+## 0.15.0
+
+### Minor Changes
+
+- Add `Autocomplete`: a search field that suggests as you type, and you pick one with a click or Enter. It never filters: the app owns the text (`inputValue`, `onInputValueChange`), searches however it likes (a debounced server query), and passes the results as `items`, typed by `getItemKey` and `getItemLabel`, with `renderItem` for rich rows such as an avatar and two lines. `onSelect` gets the picked item. It shows a spinner and "Searching…" while `loading`, `emptyText` when nothing matched, and a hint until `minChars` are typed. Built on the shadcn Base UI combobox that `FacetFilter` already uses, so it adds no dependency.
+
 ## 0.14.0
 
 ### Minor Changes
